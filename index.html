@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;600&display=swap" rel="stylesheet">
+<style>
+body{margin:0;font-family:'Cairo',sans-serif;background:radial-gradient(circle at bottom,#0a0d1f,#000);color:white;overflow-x:hidden}
+#intro{position:fixed;inset:0;background:black;display:flex;align-items:center;justify-content:center;font-size:28px;z-index:10;transition:opacity 2s}
+.star{position:fixed;width:2px;height:2px;background:white;border-radius:50%;animation:twinkle 4s infinite}
+@keyframes twinkle{0%,100%{opacity:0.2}50%{opacity:1}}
+.snow{position:fixed;top:-10px;font-size:12px;color:white;animation:fall linear infinite}
+@keyframes fall{to{transform:translateY(110vh)}}
+.container{max-width:850px;margin:auto;padding:40px 20px;text-align:center}
+h1{font-size:36px;margin-bottom:10px}
+.subtitle{opacity:0.7;margin-bottom:30px}
+#message{font-size:20px;line-height:2;min-height:160px;margin-top:20px}
+.card{margin-top:30px;padding:20px;border-radius:15px;background:rgba(255,255,255,0.05);backdrop-filter:blur(6px)}
+button{margin-top:30px;padding:14px 28px;font-size:18px;border:none;border-radius:12px;background:#ffffff20;color:white;cursor:pointer;transition:.3s}
+button:hover{background:#ffffff40}
+#surprise{display:none;margin-top:20px;font-size:22px}
+</style>
+</head>
+<body>
+<div id="intro">هذه رسالة لك يا عبودي</div>
+<div class="container">
+<h1>عيدك مبارك يا عبدالله 🤍</h1>
+<div class="subtitle">رسالة من زكريا</div>
+<div id="message"></div>
+<div class="card">
+<h2>ليش أنت شخص مميز؟</h2>
+<p>لأنك شخص حقيقي و واعي .<br>لأنك اهتميت لما فضفضتلك.<br>لأن الكلام معك كان مريح</p>
+</div>
+<div class="card">
+<h2></h2>
+<p>الكل يقول انو نيوتن اكتشف الجاذبية<br>بس غلط انا لقيتها بعيونك</p>
+</div>
+<button onclick="surprise()">اضغط للمفاجأة</button>
+<div id="surprise">وجودك بحياتي من أجمل الأشياء اللي صارت لي و اتمنى نعيش ذكريات اكثر مع بعض و نسولف اكثر و اتمنى نلتقى و اجي لعندك<br><br><br>عيدك مبارك يا عبدالله اتمنالك الخير و السعادة و التوفيق من رب العالمين يا اخوي الكبير و ربي يسعدك و يباركلك في رزقك و يحقق اللي فبالك و يشفي والدتك يارب🤲🤍</div>
+<script>
+setTimeout(()=>{document.getElementById("intro").style.opacity=0;setTimeout(()=>{document.getElementById("intro").remove()},2000)},2000)
+for(let i=0;i<120;i++){let s=document.createElement("div");s.className="star";s.style.top=Math.random()*100+"%";s.style.left=Math.random()*100+"%";s.style.animationDelay=Math.random()*4+"s";document.body.appendChild(s)}
+for(let i=0;i<50;i++){let s=document.createElement("div");s.className="snow";s.innerHTML="❄";s.style.left=Math.random()*100+"%";s.style.animationDuration=5+Math.random()*5+"s";s.style.opacity=Math.random();document.body.appendChild(s)}
+let t=`يمكن ما نتكلم كل يوم،
+ويمكن الحياة تسرقنا أحيانًا
+لكن في أشياء ما تتغير
+مكانتك
+وقيمتك عندي
+
+و انشالله العيد الجاي ما يجي اللا و انا معك
+
+
+كل عيد وانت سعيد يا عبود 🤍`,i=0
+function typeWriter(){i<t.length?(document.getElementById("message").innerHTML+=t.charAt(i),i++,setTimeout(typeWriter,40)):0}typeWriter()
+function surprise(){document.getElementById("surprise").style.display="block"}
+</script>
+</body>
+</html>
